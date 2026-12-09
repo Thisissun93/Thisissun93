@@ -21,10 +21,10 @@ FC-BGA 기판 양산 라인에서 **6년간 공정·품질 엔지니어**로 일
 **[Semiconductor Test Socket](https://github.com/Thisissun93/Semiconductor_Test_socket)** · 🆕
 반도체 러버 테스트 소켓 핀별 접촉저항(CRES) 분석
 <a href="https://github.com/Thisissun93/Semiconductor_Test_socket"><img src="https://raw.githubusercontent.com/Thisissun93/Semiconductor_Test_socket/main/docs/img/pinmap.png" alt="Semiconductor Test Socket" width="70%"></a>
-핀별 CRES 맵 → 불량 패턴 5종 판정(가장자리·중앙·군집·줄무늬·랜덤) → 원인 후보 공정 → LOT 설정값·실측값 대조 → 재작업이 CAPA에 주는 영향 → 배합 사용 기한·침강 재혼합 주기·배합량별 폐기 Loss
+핀별 CRES 맵 → 불량 패턴 5종 판정(가장자리·중앙·군집·줄무늬·랜덤) → 원인 후보 공정 → LOT 설정값·실측값 대조 → 소켓 S/N에서 배합 배치·소재 로트 역추적과 커머널리티 → 재작업이 CAPA에 주는 영향
 - **업무 성과**: 소켓 120개(핀 122,880개) 패턴 판정 약 0.12초
-- **검증**: 합성 패턴 6종 × 시드 10개 판정 60/60 일치, 테스트 34개 CI
-- **구성**: 설치 없는 정적 웹앱(JavaScript), 관리한계(I-MR)와 규격(USL·내부 기준) 분리, BGA 볼 이름·윗면/아랫면 보기, CSV 업로드 검증, 배합 LOT 선입선출 판정(Q10 사용 기한·스토크스 침강)
+- **검증**: 합성 패턴 6종 × 시드 10개 판정 60/60 일치, 테스트 46개 CI
+- **구성**: 설치 없는 정적 웹앱(JavaScript), 관리한계(I-MR)와 규격(USL·내부 기준) 분리, BGA 볼 이름·윗면/아랫면 보기, CSV 업로드 검증, 배합 이력(소재 입고~배합~사용 타임라인, 정방향 영향 범위, 재고·발주점, 선입선출 판정)
 
 [▶ 앱 실행](https://thisissun93.github.io/Semiconductor_Test_socket/) · [GitHub](https://github.com/Thisissun93/Semiconductor_Test_socket)
 
