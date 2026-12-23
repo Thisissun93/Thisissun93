@@ -18,7 +18,24 @@ FC-BGA 기판 양산 라인에서 **6년간 공정·품질 엔지니어**로 일
 <tr>
 <td colspan="2" valign="top">
 
-**[Semiconductor Test Socket](https://github.com/Thisissun93/Semiconductor_Test_socket)** · 🆕
+**[Line CAPA Simulator](https://github.com/Thisissun93/Line-CAPA-Simulator)** · 🆕
+설비를 사기 전에 라인 전체로 CAPA·병목·Takt 확인
+
+<a href="https://github.com/Thisissun93/Line-CAPA-Simulator"><img src="https://raw.githubusercontent.com/Thisissun93/Line-CAPA-Simulator/main/docs/img/layout.png" alt="Line CAPA Simulator" width="70%"></a>
+
+반도체·PCB 후공정 설비 5대(싱귤레이션 쏘 + 소터, 테스트 핸들러, 솔더 인쇄기 → 리플로우 → AOI) 배치도에서 설비를 누르고 후보(설비 통째 또는 유닛 하나)를 고르면 → 라인 CAPA·**병목 이동**·Takt 여유·설치 길이/신호 방식·회수 기간을 비교하고, 같은 난수열의 동적 시뮬레이션으로 확인
+- **업무 성과**: 병목 AOI를 빠른 기종으로 바꾸면(25.2 → 15.7 s/장) 그 설비만 보면 +47,244 개/월이지만, 병목이 인쇄기로 넘어가 라인은 +3,701 개/월(정적)·+6,195 ± 405 개/월(시뮬레이션)뿐임을 투자 전에 보여 줌 · 병목이 아닌 유닛(건조부) 교체는 CT 변화 0으로 경고(합성 라인)
+- **검증**: 연속 설비 CT 손계산 대조, Takt 여유 < 0 ⇔ 처리능력 < 수요(설비 여러 대 포함), 판매 가능 증가 수요 한도, 시뮬레이션 회귀 테스트, 테스트 66개 CI
+- **구성**: 설치 없는 정적 웹앱(JavaScript), 동작 Sequence 간트(동시 동작·겹침), 유닛 교체 패치, 이산사건 시뮬레이션(Web Worker)·손실 폭포·투자 비교, 작업 지침 기반 비가동 분석
+
+[▶ 앱 실행](https://thisissun93.github.io/Line-CAPA-Simulator/) · [GitHub](https://github.com/Thisissun93/Line-CAPA-Simulator)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**[Semiconductor Test Socket](https://github.com/Thisissun93/Semiconductor_Test_socket)**
 반도체 러버 테스트 소켓 핀별 접촉저항(CRES) 분석
 <a href="https://github.com/Thisissun93/Semiconductor_Test_socket"><img src="https://raw.githubusercontent.com/Thisissun93/Semiconductor_Test_socket/main/docs/img/pinmap.png" alt="Semiconductor Test Socket" width="70%"></a>
 핀별 CRES 맵 → 불량 패턴 5종 판정(가장자리·중앙·군집·줄무늬·랜덤) → 원인 후보 공정 → LOT 설정값·실측값 대조 → 소켓 S/N에서 배합 배치·소재 로트 역추적과 커머널리티 → **라인 동적 시뮬레이션(계획 정지·고장 분리)으로 "계산 CAPA vs 실제 나오는 양" 비교 → 손실 폭포로 어디서 시간을 잃는지 → 개선안 투자 회수 기간**(🆕) → 축·장치 단위로 세분화한 설비 동작(동시 동작·겹침) 간트로 유닛 점유 병목 찾기·설계 점검 → **PM·모델 교체 지침 시간 배분과 실측 비교로 비가동 단축(수행 강화/지침 축소/외부 작업 전환/Auto kit)**(🆕) → 개선 기록(담당자·일자·업체) · 새 설비 설계 단계 권고 → 대형 패키지 휨에 따른 일체형 vs 모듈형 소켓 접촉 균일도
