@@ -30,7 +30,7 @@ FC-BGA 기판 양산 라인에서 **6년간 공정·품질 엔지니어**로 일
 | [③ 설비 동작](https://thisissun93.github.io/Line-CAPA-Simulator/#seq) | 동작 Sequence 간트로 설비 안 병목 유닛 · 수작업/설비 문제 개선 아이디어 |
 | [④ 손실 발굴](https://thisissun93.github.io/Line-CAPA-Simulator/#loss) | 경광등 상태 로그 → 짧은 정지·고장 수리 시간·타이머 여유·손실 담당 조직 · 원본 신호 변환 · 측정 가동률을 ②에 연결 |
 | [⑤ 비가동](https://thisissun93.github.io/Line-CAPA-Simulator/#down) | 작업 지침 vs 실측 · SMED·Auto kit로 계획 정지 줄이기 |
-| [⑥ 회의 자료](https://thisissun93.github.io/Line-CAPA-Simulator/#report) | 원인 TOP 3(풀면 라인이 늘어나는 양) → 안건 → 단계별 진척 → 개선 전/후 효과 통계 판정 |
+| [⑥ 회의 자료](https://thisissun93.github.io/Line-CAPA-Simulator/#report) | 원인 TOP 3(풀면 라인이 늘어나는 양) → 안건 → 단계별 진척 → 개선 전/후 효과 통계 판정 · 시나리오(A안·B안) 파일 저장·불러오기·비교 |
 
 - **업무 성과**: 병목 AOI만 바꾸면 그 설비는 +47,244 개/월이지만 라인은 인쇄기에서 막혀 +3,701 개/월뿐임을 투자 전에 보여 줌 · 같은 예산 800 백만원이면 쏘 + AOI 조합이 월 +56.5 백만원으로 가장 큼 · 가장 큰 손실 담당은 공정기술이 아닌 설비팀(44.9 %)(모두 합성 라인)
 - **검증**: CAPA·Takt 산식 손계산 대조, 대기 원인 추정 정확도 100 %(생성기 실제 원인 대조), 원본 신호 → 상태 로그 왕복 일치, 테스트 125개 CI · 접근성 검사(axe) 위반 0건 · 휴대폰·키보드 사용 가능 · 처음 안내 3단계 · 오래 걸리는 계산은 진행률·남은 시간 표시
