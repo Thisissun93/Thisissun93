@@ -19,14 +19,22 @@ FC-BGA 기판 양산 라인에서 **6년간 공정·품질 엔지니어**로 일
 <td colspan="2" valign="top">
 
 **[Line CAPA Simulator](https://github.com/Thisissun93/Line-CAPA-Simulator)** · 🆕
-설비를 사기 전에 라인 전체로 CAPA·병목·Takt 확인 · 상태 로그로 숨은 가동률 손실 찾기
+설비를 사기 전에 라인 전체로 CAPA(생산능력)·병목을 확인하고, 숨은 손실을 찾아 회의·개선·효과 확인까지 잇는 도구
 
-<a href="https://github.com/Thisissun93/Line-CAPA-Simulator"><img src="https://raw.githubusercontent.com/Thisissun93/Line-CAPA-Simulator/main/docs/img/layout.png" alt="Line CAPA Simulator" width="70%"></a>
+<a href="https://github.com/Thisissun93/Line-CAPA-Simulator"><img src="https://raw.githubusercontent.com/Thisissun93/Line-CAPA-Simulator/main/docs/img/layout.png" alt="Line CAPA Simulator 공장 배치도" width="70%"></a>
 
-반도체·PCB 후공정 설비 5대(싱귤레이션 쏘 + 소터, 테스트 핸들러, 솔더 인쇄기 → 리플로우 → AOI) 배치도에서 설비를 누르고 후보(설비 통째 또는 유닛 하나)를 고르면 → 라인 CAPA·**병목 이동**·Takt 여유·설치 길이/신호 방식·회수 기간을 비교하고, 같은 난수열의 동적 시뮬레이션으로 확인 → **설비 상태 로그(경광등 RUN/STOP/IDLE)로 짧은 정지·순간 병목·고장 수리 시간(호출→도착→수리)·타이머 여유값을 찾고 손실마다 담당 조직을 붙임** → **여러 설비를 변경안에 담아 한 번에 적용·취소하고 다음 병목으로 이어서 검토** · **공장 전체 예산으로 가장 많이 버는 교체 조합(효율 경계)** · **경광등 신호 원본 → 상태 로그 변환·점검 후 측정 가동률을 라인 CAPA에 연결** · **개선 전/후 같은 지표로 효과 판정(건수 95 % 구간)** · **셀별 CAPA ÷ 수요 차트에서 원인 TOP 3(풀면 라인이 늘어나는 양, 다음 병목 한도 반영)을 보고 안건을 대책 종류별 단계(사양 검토 → 발주 → 입고 → 작업 → 모니터링)로 진척 관리** · **"비전 속도를 높이고 싶어" 같은 수작업·설비 문제 문장에 개선 방식·확인 지표·안전 주의를 유사도로 제안**(🆕)
-- **업무 성과**: 병목 AOI를 빠른 기종으로 바꾸면(25.2 → 15.7 s/장) 그 설비만 보면 +47,244 개/월이지만, 병목이 인쇄기로 넘어가 라인은 +3,701 개/월(정적)·+6,195 ± 405 개/월(시뮬레이션)뿐임을 투자 전에 보여 줌 · 병목이 아닌 유닛(건조부) 교체는 CT 변화 0으로 경고 · 7일 로그에서 일지에 잘 안 남는 짧은 정지 76.6 h/월, 사람 배치로 줄일 고장 대기 26.2 h/월, 가장 큰 손실 담당은 공정기술이 아닌 설비팀(44.9 %)임을 보여 줌(합성 라인)
-- **검증**: 연속 설비 CT 손계산 대조, Takt 여유 < 0 ⇔ 처리능력 < 수요(설비 여러 대 포함), 판매 가능 증가 수요 한도, 대기 원인 추정 정확도 100 %(생성기 실제 원인 대조), 순간 병목(Active Period) 손 계산 대조, 타이머별 CT 효과(병목 밖이면 0), 근무조 경계를 넘는 고장 시간 나눔, 테스트 125개 CI
-- **구성**: 설치 없는 정적 웹앱(JavaScript), 동작 Sequence 간트(동시 동작·겹침), 유닛 교체 패치, 이산사건 시뮬레이션(Web Worker)·손실 폭포·투자 비교, 작업 지침 기반 비가동 분석
+| 화면 | 하는 일 |
+|---|---|
+| [① 공장·설비 교체](https://thisissun93.github.io/Line-CAPA-Simulator/#layout) | 설비·유닛 후보를 변경안에 담아 한 번에 적용/취소 · 병목 이동 경고 · 공장 전체 예산 최적 조합(효율 경계) |
+| [② 라인 CAPA](https://thisissun93.github.io/Line-CAPA-Simulator/#line) | 동적 시뮬레이션(변동·고장·버퍼) · 손실 폭포 · 투자 비교 |
+| [③ 설비 동작](https://thisissun93.github.io/Line-CAPA-Simulator/#seq) | 동작 Sequence 간트로 설비 안 병목 유닛 · 수작업/설비 문제 개선 아이디어 |
+| [④ 손실 발굴](https://thisissun93.github.io/Line-CAPA-Simulator/#loss) | 경광등 상태 로그 → 짧은 정지·고장 수리 시간·타이머 여유·손실 담당 조직 · 원본 신호 변환 · 측정 가동률을 ②에 연결 |
+| [⑤ 비가동](https://thisissun93.github.io/Line-CAPA-Simulator/#down) | 작업 지침 vs 실측 · SMED·Auto kit로 계획 정지 줄이기 |
+| [⑥ 회의 자료](https://thisissun93.github.io/Line-CAPA-Simulator/#report) | 원인 TOP 3(풀면 라인이 늘어나는 양) → 안건 → 단계별 진척 → 개선 전/후 효과 통계 판정 |
+
+- **업무 성과**: 병목 AOI만 바꾸면 그 설비는 +47,244 개/월이지만 라인은 인쇄기에서 막혀 +3,701 개/월뿐임을 투자 전에 보여 줌 · 같은 예산 800 백만원이면 쏘 + AOI 조합이 월 +56.5 백만원으로 가장 큼 · 가장 큰 손실 담당은 공정기술이 아닌 설비팀(44.9 %)(모두 합성 라인)
+- **검증**: CAPA·Takt 산식 손계산 대조, 대기 원인 추정 정확도 100 %(생성기 실제 원인 대조), 원본 신호 → 상태 로그 왕복 일치, 테스트 125개 CI · 접근성 검사(axe) 위반 0건 · 휴대폰·키보드 사용 가능
+- **구성**: 설치 없는 정적 웹앱(JavaScript), 이산사건 시뮬레이션(Web Worker), Codex 자동 리뷰 후 Merge
 
 [▶ 앱 실행](https://thisissun93.github.io/Line-CAPA-Simulator/) · [GitHub](https://github.com/Thisissun93/Line-CAPA-Simulator)
 
