@@ -26,7 +26,7 @@ FC-BGA 기판 양산 라인에서 **6년간 공정·품질 엔지니어**로 일
 | 화면 | 하는 일 |
 |---|---|
 | [① 공장·설비 교체](https://thisissun93.github.io/Line-CAPA-Simulator/#layout) | 설비·유닛 후보를 변경안에 담아 한 번에 적용/취소 · 병목 이동 경고 · 공장 전체 예산 최적 조합(효율 경계) |
-| [② 라인 CAPA](https://thisissun93.github.io/Line-CAPA-Simulator/#line) | 동적 시뮬레이션(변동·고장·버퍼) · 손실 폭포 · 투자 비교 |
+| [② 라인 CAPA](https://thisissun93.github.io/Line-CAPA-Simulator/#line) | 동적 시뮬레이션(변동·고장·버퍼) · 손실 폭포 · 투자 비교 · 민감도(가정이 틀려도 1순위가 그대로인지, 바뀌는 지점) |
 | [③ 설비 동작](https://thisissun93.github.io/Line-CAPA-Simulator/#seq) | 동작 Sequence 간트로 설비 안 병목 유닛 · 수작업/설비 문제 개선 아이디어 |
 | [④ 손실 발굴](https://thisissun93.github.io/Line-CAPA-Simulator/#loss) | 경광등 상태 로그 → 짧은 정지·고장 수리 시간·타이머 여유·손실 담당 조직 · 원본 신호 변환 · 측정 가동률을 ②에 연결 |
 | [⑤ 비가동](https://thisissun93.github.io/Line-CAPA-Simulator/#down) | 작업 지침 vs 실측 · SMED·Auto kit로 계획 정지 줄이기 |
